@@ -32,7 +32,7 @@ inline bool kEnableIonSimulation = true;
 // This is convenient for single-point gain distributions, z-scans, or
 // repeated avalanche statistics without needing a full TrackHeed track.
 // ---------------------------------------------------------------------
-inline constexpr int kManualElectronCount = 1;
+inline constexpr int kManualElectronCount = 10;
 inline constexpr double kManualElectronX = 0.;
 inline constexpr double kManualElectronY = 0.;
 inline constexpr double kManualElectronZ0 = 0.01;
@@ -47,7 +47,7 @@ inline constexpr double kIonStepSize = 2.e-3;
 // z [cm] a primary electron must get below to count as "entered the well".
 // Set it just BELOW the top surface of the top electrode (read it off the
 // mesh plot). 0.0 is a placeholder.
-inline constexpr double kWellEntryZ = 2.e-10;
+inline constexpr double kWellEntryZ = 2.e-6;
 
 // ---------------------------------------------------------------------
 // Hybrid transport: AvalancheMC (tabulated transport) in the drift gap,
@@ -60,6 +60,7 @@ inline constexpr bool kUseHybridDrift = true;
 inline constexpr double kZSwitch = 0.01;
 inline constexpr double kDriftStepSize = 2.e-3;
 inline const std::string kGasTableFile = "/Users/alexandrosgardikioti/garfieldpp/urwell_v0_1/gas_files/settings_0/two_gas_mixtures/Ar_CO2_mixtures/Ar_CO2_80_20_NTP.gas";
+inline const std::string kIonMobilityFile = "/Users/alexandrosgardikioti/garfieldpp/urwell_v0_1/gas_mix_mobilities/Ar_CO2_mixtures/IonMobility_CO2+_Ar_CO2_80_20.txt";
 
 // ---------------------------------------------------------------------
 // Weighting field switch.
@@ -122,7 +123,7 @@ inline constexpr double kProgressIntervalSeconds = 30.;
 //            instead. Takes priority over kUseTrackHeed if both are true.
 //   false -> fall back to the existing kUseTrackHeed / manual behavior.
 // ---------------------------------------------------------------------
-inline constexpr bool kUseGeant4Hits = true;
+inline constexpr bool kUseGeant4Hits = false;
 
 // Path to the GEANT4 output ROOT file. Must contain a TTree named
 // "hits" with the branches geant_hits.h expects: event_id, track_id,

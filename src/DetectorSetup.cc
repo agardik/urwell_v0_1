@@ -36,7 +36,7 @@ void SetupDetector(SimContext& ctx) {
 
   gas->Initialise(true);
   gas->EnableDrift();
-  gas->LoadIonMobility("/Users/alexandrosgardikioti/garfieldpp/urwell_v0_1/gas_mix_mobilities/Ar_CO2_mixtures/IonMobility_CO2+_Ar_CO2_80_20.txt");
+  gas->LoadIonMobility(kIonMobilityFile);
 
   // ---- 3. Associate materials ----
   unsigned int nMat = fmReal->GetNumberOfMaterials();
